@@ -1,4 +1,4 @@
-package com.example.wellness.model;
+package com.example.wellnessservice.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;

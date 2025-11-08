@@ -1,9 +1,9 @@
-package com.example.wellness.service;
+package com.example.wellnessservice.service;
 
 import com.example.wellness.dto.EventRequest;
 import com.example.wellness.dto.EventResponse;
-import com.example.wellness.model.Event;
-import com.example.wellness.repository.EventRepository;
+import com.example.wellnessservice.model.Event;
+import com.example.wellnessservice.repository.EventRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
