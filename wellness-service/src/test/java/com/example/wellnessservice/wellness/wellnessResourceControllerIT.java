@@ -1,7 +1,7 @@
 package com.example.wellnessservice.wellness;
 
-import com.example.wellness.model.WellnessResource;
-import com.example.wellness.repository.WellnessResourceRepository;
+import com.example.wellnessservice.model.Resource;
+import com.example.wellnessservice.repository.ResourceRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,12 +23,12 @@ public class WellnessResourceControllerIT {
     private MockMvc mockMvc;
 
     @Autowired
-    private WellnessResourceRepository repository;
+    private ResourceRepository repository;
 
     @BeforeEach
     void setup() {
         repository.deleteAll();
-        repository.save(new WellnessResource(
+        repository.save(new Resource(
                 null,
                 "Mindfulness Basics",
                 "mental-health",
@@ -64,7 +64,7 @@ public class WellnessResourceControllerIT {
 
     @Test
     void testDeleteWellnessResource() throws Exception {
-        WellnessResource resource = repository.save(new WellnessResource(
+        Resource resource = repository.save(new Resource(
                 null,
                 "Sleep Hygiene",
                 "mental-health",
