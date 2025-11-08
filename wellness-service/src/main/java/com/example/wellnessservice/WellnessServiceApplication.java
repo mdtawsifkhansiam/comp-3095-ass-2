@@ -1,5 +1,6 @@
 package com.example.wellnessservice;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
@@ -23,9 +24,12 @@ public class WellnessServiceApplication {
 	}
 
 	@Bean
-	public RedisConnectionFactory redisConnectionFactory() {
-		LettuceConnectionFactory factory = new LettuceConnectionFactory();
-		factory.afterPropertiesSet(); // ensures it's initialized before use
+	public RedisConnectionFactory redisConnectionFactory(
+			@Value("${spring.data.redis.host}") String host,
+			@Value("${spring.data.redis.port}") int port) {
+
+		LettuceConnectionFactory factory = new LettuceConnectionFactory(host, port);
+		factory.afterPropertiesSet();
 		return factory;
 	}
 

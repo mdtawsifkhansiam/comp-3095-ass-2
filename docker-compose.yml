@@ -61,6 +61,20 @@ services:
       - backend
     # No entrypoint override here — handled in Dockerfile via wait-for-it.sh
 
+  event-service:
+    build:
+      context: ./event-service
+      dockerfile: Dockerfile
+    ports:
+      - "8083:8083"
+    depends_on:
+      - redis
+    environment:
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+    networks:
+      - backend
+
   debugger:
     image: alpine:latest
     command: ["sh"]
