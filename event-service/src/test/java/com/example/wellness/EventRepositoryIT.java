@@ -1,7 +1,7 @@
 package com.example.wellness;
 
-import com.example.wellness.model.Event;
-import com.example.wellness.repository.EventRepository;
+import com.example.wellnessservice.model.Event;
+import com.example.wellnessservice.repository.EventRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;

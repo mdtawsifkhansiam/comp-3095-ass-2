@@ -1,8 +1,8 @@
-package com.example.wellness.controller;
+package com.example.wellnessservice.controller;
 
 import com.example.wellness.dto.EventRequest;
 import com.example.wellness.dto.EventResponse;
-import com.example.wellness.service.EventService;
+import com.example.wellnessservice.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
