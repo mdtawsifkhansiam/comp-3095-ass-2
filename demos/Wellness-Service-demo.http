@@ -22,7 +22,7 @@ Content-Type: application/json
 }
 
 ### 5. PUT update resource (replace {id})
-PUT http://localhost:8082/api/resources/{id}
+PUT http://localhost:8082/api/resources/1
 Content-Type: application/json
 
 {
@@ -33,4 +33,4 @@ Content-Type: application/json
 }
 
 ### 6. DELETE resource (replace {id})
-DELETE http://localhost:8082/api/resources/{id}
+DELETE http://localhost:8082/api/resources/1

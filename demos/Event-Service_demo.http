@@ -34,7 +34,7 @@ DELETE http://localhost:8083/api/events/1
 GET http://localhost:8083/api/events
 
 ### 6. GET events by location
-GET http://localhost:8083/api/events/search/location?loc=Toronto
+GET http://localhost:8083/api/events/search/location?loc=Guelph
 
 ### 7. GET events by date range
 GET http://localhost:8083/api/events/search/dates?start=2025-11-15T00:00:00&end=2025-11-16T00:00:00
