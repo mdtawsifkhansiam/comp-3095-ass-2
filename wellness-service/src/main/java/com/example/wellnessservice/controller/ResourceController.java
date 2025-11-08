@@ -9,6 +9,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/resources")
 public class ResourceController {
+
     private final ResourceService service;
 
     public ResourceController(ResourceService service) {
@@ -17,7 +18,13 @@ public class ResourceController {
 
     @GetMapping
     public List<Resource> getAll() {
+        System.out.println("Controller hit: /api/resources");
         return service.getAllResources();
+    }
+
+    @GetMapping(path = "/ping", produces = "text/plain")
+    public @ResponseBody String ping() {
+        return "pong";
     }
 
     @GetMapping("/category/{category}")
@@ -35,13 +42,13 @@ public class ResourceController {
         return service.create(resource);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{id:[0-9]+}")
     public Resource update(@PathVariable Long id, @RequestBody Resource resource) {
         resource.setResourceId(id);
         return service.update(resource);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id:[0-9]+}")
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }

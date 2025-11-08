@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.cache.annotation.EnableCaching;
 
 @Configuration
-@EnableCaching
+//@EnableCaching
 public class RedisConfig {
     
 }

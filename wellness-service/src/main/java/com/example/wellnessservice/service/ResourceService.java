@@ -2,7 +2,9 @@ package com.example.wellnessservice.service;
 
 import com.example.wellnessservice.model.Resource;
 import com.example.wellnessservice.repository.ResourceRepository;
-import org.springframework.cache.annotation.*;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,7 +19,16 @@ public class ResourceService {
 
     @Cacheable("resources")
     public List<Resource> getAllResources() {
-        return repository.findAll();
+        System.out.println("Service hit: getAllResources()");
+        try {
+            List<Resource> result = repository.findAll();
+            System.out.println("Repository returned " + result.size() + " resources.");
+            return result;
+        } catch (Exception e) {
+            System.out.println("Exception in getAllResources(): " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     @Cacheable(value = "resourcesByCategory", key = "#category")

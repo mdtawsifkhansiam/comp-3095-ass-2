@@ -1,0 +1,16 @@
+spring:
+  cache:
+    type: none
+  data:
+    redis:
+      host: dummy
+      port: 6379
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/eventdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
