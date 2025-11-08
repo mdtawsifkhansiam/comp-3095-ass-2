@@ -1,6 +1,6 @@
-package com.example.wellnessservice.repository;
+package com.example.wellness.repository;
 
-import com.example.wellnessservice.model.Event;
+import com.example.wellness.model.Event;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;

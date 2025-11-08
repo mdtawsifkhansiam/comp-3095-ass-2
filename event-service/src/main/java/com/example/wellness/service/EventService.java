@@ -1,11 +1,13 @@
-package com.example.wellnessservice.service;
+package com.example.wellness.service;
 
 import com.example.wellness.dto.EventRequest;
 import com.example.wellness.dto.EventResponse;
-import com.example.wellnessservice.model.Event;
-import com.example.wellnessservice.repository.EventRepository;
+import com.example.wellness.dto.ResourceDTO;
+import com.example.wellness.model.Event;
+import com.example.wellness.repository.EventRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.reactive.function.client.WebClient;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -15,8 +17,23 @@ import java.util.List;
 public class EventService {
 
     private final EventRepository repo;
+    private final WebClient webClient;
+    public EventService(EventRepository repo, WebClient.Builder webClientBuilder) {
+        this.repo = repo;
+        this.webClient = webClientBuilder.baseUrl("http://wellness-service:8082").build();
+    }
 
-    public EventService(EventRepository repo) { this.repo = repo; }
+    public List<ResourceDTO> fetchResourcesForEvent(String topic) {
+        return webClient.get()
+                .uri(uriBuilder -> uriBuilder
+                        .path("/api/resources")
+                        .queryParam("category", topic)
+                        .build())
+                .retrieve()
+                .bodyToFlux(ResourceDTO.class)
+                .collectList()
+                .block(); // For now, use blocking call for simplicity
+    }
 
     public EventResponse create(EventRequest r){
         Event e = new Event();

@@ -1,11 +1,16 @@
-package com.example.wellnessservice.model;
+package com.example.wellness.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+@Setter
+@Getter
 @Entity
 public class Event {
 
@@ -30,20 +35,4 @@ public class Event {
     @ElementCollection
     private Set<Long> resourceIds = new HashSet<>();
 
-    public Long getEventId() { return eventId; }
-    public void setEventId(Long eventId) { this.eventId = eventId; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-    public LocalDateTime getDate() { return date; }
-    public void setDate(LocalDateTime date) { this.date = date; }
-    public String getLocation() { return location; }
-    public void setLocation(String location) { this.location = location; }
-    public Integer getCapacity() { return capacity; }
-    public void setCapacity(Integer capacity) { this.capacity = capacity; }
-    public Set<String> getRegisteredStudents() { return registeredStudents; }
-    public void setRegisteredStudents(Set<String> registeredStudents) { this.registeredStudents = registeredStudents; }
-    public Set<Long> getResourceIds() { return resourceIds; }
-    public void setResourceIds(Set<Long> resourceIds) { this.resourceIds = resourceIds; }
 }

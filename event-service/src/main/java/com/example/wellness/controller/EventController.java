@@ -1,8 +1,9 @@
-package com.example.wellnessservice.controller;
+package com.example.wellness.controller;
 
 import com.example.wellness.dto.EventRequest;
 import com.example.wellness.dto.EventResponse;
-import com.example.wellnessservice.service.EventService;
+import com.example.wellness.dto.ResourceDTO;
+import com.example.wellness.service.*;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +16,9 @@ import java.util.List;
 public class EventController {
 
     private final EventService svc;
-    public EventController(EventService svc){ this.svc = svc; }
+
+    public EventController(EventService svc, EventService eventService){ this.svc = svc;
+    }
 
     @PostMapping public EventResponse create(@RequestBody @Valid EventRequest req){ return svc.create(req); }
     @GetMapping("/{id}") public EventResponse get(@PathVariable Long id){ return svc.get(id); }
@@ -26,7 +29,12 @@ public class EventController {
     @GetMapping("/search/location")
     public List<EventResponse> byLocation(@RequestParam String loc){ return svc.byLocation(loc); }
 
-    @GetMapping("/search/dates")
+    @GetMapping("/dto")
+    public List<ResourceDTO> getResourcesForTopic(@RequestParam String topic) {
+        return svc.fetchResourcesForEvent(topic);
+    }
+
+        @GetMapping("/search/dates")
     public List<EventResponse> byDateRange(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime start,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end){
