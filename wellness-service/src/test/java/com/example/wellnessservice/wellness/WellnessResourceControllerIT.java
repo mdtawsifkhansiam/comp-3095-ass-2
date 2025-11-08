@@ -31,31 +31,31 @@ public class WellnessResourceControllerIT {
         repository.save(new Resource(
                 null,
                 "Mindfulness Basics",
-                "mental-health",
                 "Intro to mindfulness",
+                "mental-health",
                 "https://example.com"
         ));
     }
 
     @Test
-    void testGetAllWellnessResources() throws Exception {
-        mockMvc.perform(get("/api/wellness"))
+    void testGetAllResources() throws Exception {
+        mockMvc.perform(get("/api/resources"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Mindfulness Basics"));
     }
 
     @Test
-    void testCreateWellnessResource() throws Exception {
+    void testCreateResource() throws Exception {
         String json = """
         {
           "title": "Yoga for Beginners",
-          "category": "fitness",
           "description": "Gentle yoga intro",
+          "category": "fitness",
           "url": "https://yoga.com"
         }
         """;
 
-        mockMvc.perform(post("/api/wellness")
+        mockMvc.perform(post("/api/resources")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andExpect(status().isOk())
@@ -63,29 +63,30 @@ public class WellnessResourceControllerIT {
     }
 
     @Test
-    void testDeleteWellnessResource() throws Exception {
+    void testDeleteResource() throws Exception {
         Resource resource = repository.save(new Resource(
                 null,
                 "Sleep Hygiene",
-                "mental-health",
                 "Better sleep habits",
+                "mental-health",
                 "https://sleep.com"
         ));
 
-        mockMvc.perform(delete("/api/wellness/" + resource.getId()))
+        mockMvc.perform(delete("/api/resources/" + resource.getResourceId()))
                 .andExpect(status().isOk());
     }
 
     @Test
     void testSearchByKeyword() throws Exception {
-        mockMvc.perform(get("/api/wellness/search?keyword=Mindfulness"))
+        mockMvc.perform(get("/api/resources/search")
+                        .param("keyword", "Mindfulness"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Mindfulness Basics"));
     }
 
     @Test
     void testFilterByCategory() throws Exception {
-        mockMvc.perform(get("/api/wellness/category/mental-health"))
+        mockMvc.perform(get("/api/resources/category/mental-health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].category").value("mental-health"));
     }
