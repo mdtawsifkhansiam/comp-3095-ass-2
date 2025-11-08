@@ -26,6 +26,10 @@ repositories {
 	mavenCentral()
 }
 
+bootJar {
+	archiveFileName = 'app.jar'
+}
+
 dependencies {
 	// Core Spring Boot
 	implementation 'org.springframework.boot:spring-boot-starter-web'
